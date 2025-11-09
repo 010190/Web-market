@@ -1,0 +1,32 @@
+{% extends "index.html" %}
+{% block styling %}
+{{ super()}}
+ img{
+
+            width:50px;
+            height:50px;
+}
+ .width {width:200px;
+display:flex;
+justify-content:center;
+.row {
+margin:50px;}
+}
+{% endblock %}
+
+
+{% block content %}
+<div class="container">
+    {% if results %}
+    {% for result in results %}
+    <a href="{{url_for('product', id=result.id)}}">
+    <div class="row">
+        <div class="col" style="width:200px"><img src="{{result.images}}"></div>
+        <div class="col"> {{result.name}}</div>
+        <div class="col"> {{result.price}}$</div>
+    </div>
+    {% endfor %}
+    {% endif %}
+        </a>
+</div>
+{% endblock %}
